@@ -72,6 +72,7 @@ function useCarousel() {
 function Index() {
   const magCarousel = useCarousel();
   const hamperCarousel = useCarousel();
+  const [activeStep, setActiveStep] = useState<number | null>(null);
 
   return (
     <div className="bg-background text-on-background min-h-screen">
