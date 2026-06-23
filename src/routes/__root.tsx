@@ -87,8 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Create a Magazine They'll Never Forget 💖 | CutieBox" },
       { name: "twitter:description", content: "More than a gift—create a memory. Personalized magazines, curated gift hampers, and meaningful keepsakes designed to celebrate life's special moments." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/476b1f17-177f-4cc1-b630-3a681752e2ab/id-preview-f036d6e4--023085cf-350a-41ee-ae31-9aac53ccdb93.lovable.app-1782202654063.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/476b1f17-177f-4cc1-b630-3a681752e2ab/id-preview-f036d6e4--023085cf-350a-41ee-ae31-9aac53ccdb93.lovable.app-1782202654063.png" },
+      { property: "og:image", content: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&q=80&auto=format&fit=crop" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&q=80&auto=format&fit=crop" },
     ],
     links: [
       {

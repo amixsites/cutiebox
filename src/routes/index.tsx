@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import birthdayVideo from "@/assets/birthday-girl.mp4.asset.json";
+const birthdayVideo = { url: "/videos/birthday-girl.mp4" };
 import catBestie from "@/assets/cat-bestie.jpg";
 import catDad from "@/assets/cat-dad.jpg";
 import catMom from "@/assets/cat-mom.jpg";
@@ -70,27 +70,27 @@ const categories = [
 ];
 
 const magazines = [
-  { title: "Birthday Girl Edition", desc: "Vogue-inspired editorial design for her special day.", badge: "Best Seller", img: "https://lh3.googleusercontent.com/aida/AP1WRLtUKRBCu61OmbQX1bxymu6WwEcvc67vgEfjttIMuSWd6mQyf_oLmyW0PtaH4dm9CpTY0mc9te7Az1Gmw-fI4v1nheKW-IVbfEzLNS-y2_5sVhO2CV7WYNx_cnvXOih9vxjaS5OaxXbVpz97PxMcZd9i9oiRk91aS-phH3pgVQyQM7b3A74gghfkahDSVAWu7TOZ-2Qx_u_Zcs-0uVPV-GTKL_ZbWTiiDId3dL4qdfrejP5sHsYfXeGO2Bk" },
-  { title: "Birthday Boy Edition", desc: "Bold modern serif layout for the modern gentleman.", img: "https://lh3.googleusercontent.com/aida/AP1WRLt38cOcWp_KhM9flZdyKpECju3P4Ov4edgVJwsV8xbPWXS2wNX8WwpYcYVEOddCqJ_T2thZBtSCt6oNoqUC_S4pTTanIMCpmP4ezFroAFfg_Scyr5nl9IB7ImvgpfMSjzN6mI7mVwvH23S5z9jmH2XZBBUvkAVak4rhLeidTFEparLaoX_Eg6y0M0DD_f9UzvlpPsz5-GZuGgHWIXcbBqUHCyJ1xVHkE7y0B1DmiMRysL2lR_Hv4FlAK7g" },
-  { title: "Our Story Edition", desc: "A romantic celebration of your unique journey together.", img: "https://lh3.googleusercontent.com/aida/AP1WRLu6rFtMfxB1UE-jS5_z66u8_ULBejKLLh7zwqRymIkgvkOncmibhG6ZTf3MjjtAtmi-9cXBB8KZt8D_bEvUqppa0-TweAWZiXctbEo4scZrrh0jxdBDYYu9oKAs4Hk5yaYYrkihmHma55sOfCpnVvtfsmZI740h6324pI-rwG4qPM81QYHYQZy0SkG9Njh_Ump1E5EHmJKS1Y52bsSwmmlo0FKAun46VMJJJG8Vz0ootZPR_hDzpmu5dUg" },
-  { title: "Father's Special Edition", desc: "Classic legacy design honoring timeless wisdom.", img: "https://lh3.googleusercontent.com/aida/AP1WRLu7RBmdtQrt85n_imx9MK_9KCFeS-X4E_D2G2FcFuAelgZby2b34sIEVyrQ7WqEVDS9CFB__GUza5cqH-L0fAtRUxI45TDvTn4SH1wgsByg7qK4YgbHwXvLeSMYGRKQAVeXlPX9j4CFTZTPUts-0_wkSLGmoVMMRBmqI9fy8XgaB8uzN_9zBUfiKs2czrKJD1Z1fX2r4YzUdmS8RJzPdT0ZeJvy8Gt54Sn4_HU9EGbbzdX_-byedGWasWc" },
-  { title: "Moments With Mom", desc: "Ethereal floral design for a personalized keepsake.", img: "https://lh3.googleusercontent.com/aida/AP1WRLtFTJna_E0-cCM4zYHZ1IUQpOsLlCsqQKChqozWCrgmBZmSRQLKjCLWUWKzKyiS5FeMAnx3b1__AbkxXfFVxCkRIwT4qtnM_bGATf7wE2afpn1uGug2F-_iDNez5RfOzkucH1Fe_uad9rO4gSqZQYgPc2BQ_arameEotZVSlIBgqEbuDPA_Hc_KStleH99tu73-NppX_XkUxpralJ5YoMJVZN0iDVyFcTrKgfN_NynAIeZYiolzpt0mJA" },
-  { title: "The Bestie Edition", desc: "Fun and vibrant layout for the realest one.", img: "https://lh3.googleusercontent.com/aida/AP1WRLuc9mwiuDjUTpW3WpGdBJIn11PDd0APhv49y0YTSAXwK2b5kkpWToSK1Menv83NcZuV3T07gIuILZ5xRw-y5yHfsvUPagJSFVF6W_vBTefhWn_KBkMu7SAmMkDculspiNCiTdhHx-JcLV93LFl_8s6v8Ad2atb8-NVPOo7804g4O0wNUjVW2LjHJRVBtepFwmyBZQ-a8MQeScOZO9YbT9x_D6aPLZm6gf9HQPZUhuIW6rHn_Hnfk9xTe0k" },
+  { title: "Birthday Girl Edition", desc: "Vogue-inspired editorial design for her special day.", badge: "Best Seller", price: "₹999", rating: 4.9, reviews: 284, img: "/images/magzine1.jpg" },
+  { title: "Birthday Boy Edition", desc: "Bold modern serif layout for the modern gentleman.", badge: "Most Gifted", price: "₹999", rating: 4.8, reviews: 196, img: "/images/magzine2.jpg" },
+  { title: "Our Story Edition", desc: "A romantic celebration of your unique journey together.", price: "₹1,299", rating: 4.9, reviews: 152, img: "/images/youstory.webp" },
+  { title: "Father's Special Edition", desc: "Classic legacy design honoring timeless wisdom.", price: "₹999", rating: 4.7, reviews: 98, img: "/images/magzine3-haldi.jpg" },
+  { title: "Moments With Mom", desc: "Ethereal floral design for a personalized keepsake.", badge: "Limited Edition", price: "₹1,199", rating: 4.9, reviews: 221, img: "/images/gift-hamper-mom.jpg" },
+  { title: "The Bestie Edition", desc: "Fun and vibrant layout for the realest one.", price: "₹999", rating: 4.8, reviews: 174, img: "/images/magzine-4-love.jpg" },
 ];
 
 const hampers = [
-  { title: "The Velvet Rose Suite", desc: "High-end beauty products and artisan chocolates in a dusty rose keepsake box.", price: "$145.00", badge: "Limited Edition", img: "https://lh3.googleusercontent.com/aida/AP1WRLuDhHC8NDdRkoqhQaP1-dGTOyKr-RBs-ch_aVvc8Mvkb6ON3kYqPi4c2lG0spPjL__R0k2zaDenWfOMVitbKiQNbB-MRPmlfzOSkcXTR2a7O58niT0tz539K2bu9Y0Mrj-O1mflAV-Bs4tyC6XWrwKZzbs6QBtXyUhbsUVuUNKMRlefBPIjQwkdGTJPF9FFCtqykUmgjoEi9rIl5zqC4AD8mQ4WdAb6iXPKL-U5EQ0BM3JhbYl0RvxXWIg" },
-  { title: "The Bestie Glow Box", desc: "Pastel iridescent accessories and cute luxury treats for your favorite person.", price: "$110.00", img: "https://lh3.googleusercontent.com/aida/AP1WRLvN0YBss2J5DoV0iy06m6OiWlLJY-9kU9cRy7eketZJ1foDnW17AkZO-LbmDlwpuivHPOijzA1eDMshxEoCLe8KgP04yGQeaaSsSuqL7eOcZl02BUV_W9a4e-13iPdNRH29I2g9aYSIEqHejekbBngoqT0txmGyfTBAYIki4CPExk2Ri3h2f8mZZouRrPgboyj4YuTOyGAb55DWpp0x1mAmo6xePHPrOHT-r9pQW_oRzCGk_vlOX6gs5Q" },
-  { title: "Eternal Romance Set", desc: "Preserved roses and gourmet pralines in a velvet-lined magnetic closure box.", price: "$180.00", img: "https://lh3.googleusercontent.com/aida/AP1WRLtF3EI2f70b_IHkx6kOiBkVfhn5LEy4iPWM_-A4nXrBGqbrKJJl2dPAZC-tWFioNkVVRTYtRXlUHKMwEdakf7KRWizzqhi9LrTAvzPAdbfxIlYizaN8t3DTXG1MwgyQx2mxBxNZtK9RBJR1P2Uc2hXsVn77z01e-1alB4WKPBAlLFd6szPHVfpT1nQENQfQAGNcuTIt-oE9sRjWVe_bxcrb-kiO8-slh8kcKp77zTRcmW4xJY6KvNyCtuk" },
-  { title: "The Gala Collection", desc: "A curated selection of artisanal goods and high-fashion accessories.", price: "$210.00", img: "https://lh3.googleusercontent.com/aida/AP1WRLsa2_cTgIVaKogFtoIaRXXiJk02QFzQZIISTFMqvJgzdmjx-nUC9A3w43m3b540FXVX98wi3eiLqROTNV4ousR75m6shixZRos5e3Qt_b1bnVr7PNHXF1ADWSgAPOPYup9jK4m-T6q_2B_QIXQ4U9TKIFQyWS_y8DrsbGsZ6PuPqJ2V1E1gDrhWmXBc3M_YBPY3eP7ykdGzpfUvV1pErgTz5XhLSrj-5O3OJrY9z3R_7kua6436cUxvog" },
+  { title: "The Velvet Rose Suite", desc: "High-end beauty products and artisan chocolates in a dusty rose keepsake box.", price: "₹4,999", badge: "Limited Edition", rating: 4.9, reviews: 156, includes: ["Artisan Chocolates", "Rose Candle", "Silk Eye Mask"], img: "/images/giftHmper1.jpg" },
+  { title: "The Bestie Glow Box", desc: "Pastel iridescent accessories and cute luxury treats for your favorite person.", price: "₹3,499", badge: "Customer Favorite", rating: 4.8, reviews: 203, includes: ["Glow Serum", "Face Roller", "Scented Candle"], img: "/images/gifyhamper2.jpg" },
+  { title: "Eternal Romance Set", desc: "Preserved roses and gourmet pralines in a velvet-lined magnetic closure box.", price: "₹5,999", rating: 4.9, reviews: 89, includes: ["Preserved Roses", "Belgian Pralines", "Love Letter Kit"], img: "/images/hamper2.webp" },
+  { title: "The Gala Collection", desc: "A curated selection of artisanal goods and high-fashion accessories.", price: "₹7,499", badge: "Most Loved Gift", rating: 4.8, reviews: 134, includes: ["Silk Scarf", "Artisan Perfume", "Gold Jewelry"], img: "/images/birthday%20box.webp" },
 ];
 
 const igImages = [
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuB4zuPYiLXobJQQ99UvHaNK6VB2Fw-gCGS1Pqy9FaxEa24zMYf4i0ErackNdtk4ayq1mNQfdxPNLBNsgnFrCMNbN8sWPO-6N7a_aiSxYb_ZJRyoSObjdQMgNSgvdWa0uXaWJ9NGAeRyKqG-KLbqGg9gSmJ8NfEqwhHCoz0aZByEs4OSZnBAvhLhb4FZgrg4KnSom4OKqvY_6u0sNByoSEolMOD2IxGdHmkcye1d0ozGnYEloScmCjuExsCJCfwta-VUDepxOnCMu5s",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCZYQ7GwtXrHF2x-dAlqNcq_flZEUXpTDZTS1gv3IK5nWRx_HBJY5vhRY7r2A8EHXnHkvveq_9aawa0sV-MTw53Dp5jR8X5le6mPrTT2O0LcM807VZb5rRXGS3c_cEAF4UHZqIMX4qSRqObCOqxeb4vs-xdGdc-3TwoY8PsXpFROLmYADsujGFVGCIKo5Ag5NmUid2nEmqyVwC-oo6bu56EKO0wGFBOoxDxXzoHTPjh36kZuVFsgFS1qq0YPCDhgUcpobPUn6FiMFc",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDxWA9XhPmlcYwZLEG4F4sMyLleI6YavKpwoXIbbtfqZIHctkXGu8usNfeMkjw4wLxffL2LjiWaayiSri9UKiw_Q6aV2G06ziQ_9QBuD6QCt1SZX5QwVwyUzYjIR5uXLGaPaoMnjxFMBBxAlxNISYkYcf_u0BdV5OdlkmGzEPP-FrEH2i5YwG6eXrSyiJUo49GDM1iAsRTKlckD5tEPkXqLNOhU1695FD6nr5sAt6qtYnz8EBxifNjEDsFlKCsE-Xztx3wnbwHWE0o",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDcc0d1g20m4nPLVngFJ89Zn8-DAH_0UkqInquZEagcwonB2sOYnx3uJgQeXEDUPmDSzMs1XqfVhKwNk2SBQnz2Vnh4PJfajPLwpTB187SgTbKojJMYSTZRemnWK4NH6kRhgdc7gE1Q9Qdo7roDCg3Dh9qFhYvzPnQFtdGg3XcQFunLXcDIP8bOXE8XqrmPV7PNoYYbDxoEXtjME0Fbp0z90tvGwnEMWryjSVsxTL40XpnQWm0LmHacJkMhil2GCMZEzN0jrO3fNB0",
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDMjZAEwZKIGUuqa6AsAMp2NBJS3uvsDjprJgL291OdtCqENzLnip6eEjy9HZtKw9x5c0u8DqTlwHdieGZUbIdzefhnQFm2lznATpgEqT3O8B8dv4G6Yv0aUXofcGNmOChL3IDLx-6KAm8ZcMbbtHDhLEkDwk22UkT5CdG6Xi29K3DpJQ4Sh09uENEEOEs_nRdGTssKTPOclilA5EeWCbfI_RKvLllJq5V7jtzNJ5CU1E6uj9i57UTnnLdU8JgTkwhPIyxUSiytsPQ",
+  "/images/magzine1.jpg",
+  "/images/hamper-3.jpg",
+  "/images/magzine2.jpg",
+  "/images/hamper-4.jpg",
+  "/images/hampeer-5.jpg",
 ];
 
 const faqs = [
@@ -162,17 +162,17 @@ function Index() {
             <div className="col-span-12 lg:col-span-7 relative flex justify-center items-center h-[560px] lg:h-[700px]">
               <div className="relative z-10 w-full max-w-[450px] editorial-shadow transform -rotate-3 transition-transform hover:rotate-0 duration-700">
                 <div className="bg-white p-2 rounded-sm ring-1 ring-black/5">
-                  <img alt="Luxury personalized magazine cover" className="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1AUu-SpbCJszSRxlCgKdvD1lVztB6eecHDUlCkBIlbeBT8A4b5acFvUom3_qXMicYOe29LoL8rti1cJBVPxLc2BckADBCCYWb9FWEVEiC2KvfLfvqmHQZ2-ov9FGJSMuD_ITKgxdQe213qii2wsuvfL_JPGgw1rpdj1i8FKP4XqW7MwkyNSQgBK6l2OGZNnv5LAr5KMiJB3D_kZRVLeJjGqqjSYZb6CI7z_5_AIxuHC0yP3HsQV9dog8EUAY5t27sHt8JYySLN34" />
+                  <img alt="Luxury personalized magazine cover" className="w-full h-auto object-cover" src="/images/loveMagzine.jpeg" />
                 </div>
               </div>
               <div className="absolute top-10 -left-2 lg:-left-10 z-20 w-40 lg:w-48 floating-element">
                 <div className="bg-surface p-1 rounded-lg editorial-shadow transform -rotate-12 hover:scale-110 transition-transform duration-500 overflow-hidden border border-white/50">
-                  <img alt="Luxury gift hamper" className="w-full aspect-square object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8nkgxCi_zqzjY7v-TtZlyicpUB8FfZ6llBSWkmU0_EnIxbIaHLNdaAiogXuTjVE7rGZgBWBy3GwFqaMuSU3qZzy_AeA1I5QdYUPxSCcLYWh6jW1pFnZu3L8xj0cavXggEI_FgxVloVC33IN7C-hXQtFvHkFxns_9yqBU9gA3qRb7yVfXTCQCJS182lPlecUTnpyzqcLGIZzMgcXGiJi7zOYpPtz8FaF4pknQ9Qu-XmtBbFW4nB41PCBAo2GC_WorFVTEiWZd38j8" />
+                  <img alt="Luxury gift hamper" className="w-full aspect-square object-cover" src="/images/giftHmper1.jpg" />
                 </div>
               </div>
               <div className="absolute bottom-12 -right-2 lg:-right-4 z-20 w-48 lg:w-56 floating-element" style={{ animationDelay: "1.5s" }}>
                 <div className="bg-surface p-1 rounded-lg editorial-shadow transform rotate-6 hover:scale-110 transition-transform duration-500 overflow-hidden border border-white/50">
-                  <img alt="Pink gift basket" className="w-full aspect-square object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF2MTksMIzYzI2R5qV_pupVQyesuD-X1-zkts1Yk63Nx2u8Fh5DRhAmsDv8FVsSdtsWZcD7tX4QFP4ZWKtc7usaOknGBFAYSEO7TTua2wM3bM1h5fSl_WHlLHBhvZBAt0-iTRkWJBiDgtcARW1tDef7KSyYHeFLlrgAq10a8IPYck5dpxJ01Qg5xthZvYUpXYcSz33vqKvCSNge9YHXqZ6GSye0cp8dbe333njdg5u59CgTaoFLF_zxSmfkxAJRwpqSlaF4YtK7Pw" />
+                  <img alt="Pink gift basket" className="w-full aspect-square object-cover" src="/images/hamper2.webp" />
                 </div>
               </div>
               <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-secondary-container/40 via-primary-container/20 to-transparent rounded-full blur-[100px]" />
@@ -210,7 +210,7 @@ function Index() {
           <div className="flex flex-col md:flex-row gap-gutter items-center justify-center">
             <div className="hidden xl:flex flex-col gap-gutter shrink-0 w-64 opacity-60">
               <div className="magazine-shadow hover-lift bg-surface-container-lowest p-2 rounded-sm rotate-[-2deg]">
-                <img alt="Couple Magazine" className="w-full aspect-[0.67] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfrc1EDj2_hApB-RSAZM49fKs2PvmGMcF9xzvyuBtp7zKpNERfGfEuEJk6QTeN95EkaXZ3pR-ImQePlm1YI_4kVTdWPaN3TQMm0NVLRC0p5x7SyQDPx0JlE8WyMaGSqAcP7fcwKcKtTUxvvE8k7NKxCWwo4fe-mkVGhJTo-P4-AuCQ2Kw8wTwmxXIsB-E856P6oFVboM1LNrTDT8VUblXZ-tTXEq-shmX9hBDeSU6ozzVWsRGYPEAqb-BjP7WFOcJxqn5HfVgg21_KXw" />
+                <img alt="Couple Magazine" className="w-full aspect-[0.67] object-cover" src="/images/youstory.webp" />
               </div>
             </div>
             <div className="relative shrink-0 w-full md:w-[480px] group">
@@ -234,92 +234,327 @@ function Index() {
             </div>
             <div className="hidden lg:flex flex-col gap-gutter shrink-0 w-64 opacity-80">
               <div className="magazine-shadow hover-lift bg-surface-container-lowest p-2 rounded-sm rotate-[2deg]">
-                <img alt="Mother's Edition" className="w-full aspect-[0.67] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfoPY0bagAcg0Y_w2FwMDkMUjDYr4IIe2gzqNH64ZwhP34_jIE5Hxe6ZkyFUBJmP_U_vGanQQmRO1om8cLkLHaPqcB2vwN6LMGUQT79FuzUt0yum79-D08Kjk3rSqUk88DidElYqJIH_JvNf5ssYr0nHZYHcr7NFtpPhf7qosZVwrtmVyI_HcoF46V_CsjEB5Pho2Wu0jwph10JbDYdX7cJH5ne68TV4bcIxGH8i8vYewho7PAEhY6SOf_VtlqnXk0Yr3cqstjuQvmbg" />
+                <img alt="Mother's Edition" className="w-full aspect-[0.67] object-cover" src="/images/gift-hamper-mom.jpg" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4. Magazine Carousel */}
+        {/* 4. Magazine Carousel — Premium Redesign */}
         <section id="magazines" className="py-section-gap bg-surface-container-low overflow-hidden">
-          <div className="max-w-container-max mx-auto px-margin-desktop mb-12 flex justify-between items-end">
-            <div className="space-y-4">
-              <span className="font-label-caps text-primary block">Discover the Editions</span>
-              <h2 className="font-display-lg text-headline-md italic">Explore Our Magazine Editions</h2>
-            </div>
-            <div className="flex gap-4 mb-2">
-              <button aria-label="Previous" onClick={() => magCarousel.scroll(-1)} className="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <MIcon name="arrow_back" />
-              </button>
-              <button aria-label="Next" onClick={() => magCarousel.scroll(1)} className="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <MIcon name="arrow_forward" />
-              </button>
+          <div className="max-w-container-max mx-auto px-margin-desktop mb-10 md:mb-16">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+              <div className="space-y-3 md:space-y-4">
+                <span className="font-label-caps text-primary block">Discover the Editions</span>
+                <h2 className="font-display-lg text-headline-md italic">Explore Our Magazine Editions</h2>
+                <p className="text-on-surface-variant max-w-lg text-body-lg hidden md:block">Each edition is a one-of-a-kind keepsake, designed with the same care as a luxury publication.</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="hidden md:flex items-center gap-1.5 mr-4">
+                  <MIcon name="verified" className="text-primary text-sm" />
+                  <span className="text-[10px] text-on-surface-variant font-medium">Premium Print</span>
+                  <span className="mx-2 text-outline-variant">·</span>
+                  <MIcon name="local_shipping" className="text-primary text-sm" />
+                  <span className="text-[10px] text-on-surface-variant font-medium">Fast Delivery</span>
+                </div>
+                <button aria-label="Previous" onClick={() => magCarousel.scroll(-1)} className="w-11 h-11 md:w-12 md:h-12 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 active:scale-90">
+                  <MIcon name="arrow_back" className="text-lg" />
+                </button>
+                <button aria-label="Next" onClick={() => magCarousel.scroll(1)} className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-on-primary-fixed-variant transition-all duration-300 active:scale-90 shadow-md">
+                  <MIcon name="arrow_forward" className="text-lg" />
+                </button>
+              </div>
             </div>
           </div>
-          <div ref={magCarousel.ref} className="flex gap-3 md:gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-4 md:px-margin-desktop pb-8 md:pb-12">
-            {magazines.map((m) => (
-              <div key={m.title} className="shrink-0 w-[29vw] max-w-[140px] md:w-auto md:max-w-none md:min-w-[380px] snap-start">
-                <div className="magazine-shadow hover-lift bg-white p-2 md:p-4 rounded-sm border border-outline-variant/20 group cursor-pointer h-full flex flex-col">
-                  <div className="relative overflow-hidden mb-2 md:mb-6">
+
+          <div ref={magCarousel.ref} className="flex gap-5 md:gap-7 overflow-x-auto hide-scrollbar snap-x-mandatory px-margin-desktop pb-8 md:pb-12 scroll-smooth">
+            {magazines.map((m, i) => (
+              <motion.div
+                key={m.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="shrink-0 w-[78vw] max-w-[340px] md:w-[380px] md:max-w-none lg:w-[400px] snap-start"
+              >
+                <div className="group relative bg-white rounded-[20px] md:rounded-[24px] overflow-hidden shadow-[0_8px_30px_-8px_oklch(0.22_0.04_25/0.12)] hover:shadow-[0_20px_60px_-12px_oklch(0.22_0.04_25/0.25)] transition-all duration-500 hover:-translate-y-2 h-full flex flex-col cursor-pointer">
+                  {/* Image area — 75% of card */}
+                  <div className="relative overflow-hidden aspect-[0.72]">
+                    <img
+                      alt={m.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                      src={m.img}
+                      loading="lazy"
+                    />
+                    {/* Gradient overlay on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                    {/* Badge */}
                     {m.badge && (
-                      <div className="absolute top-1.5 left-1.5 md:top-4 md:left-4 z-10">
-                        <span className="bg-primary text-white text-[8px] md:text-[10px] font-label-caps px-2 py-0.5 md:px-3 md:py-1 rounded-full">{m.badge}</span>
+                      <div className="absolute top-4 left-4 z-10">
+                        <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md text-primary text-[10px] md:text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full shadow-sm border border-white/50">
+                          <MIcon name={m.badge === "Best Seller" ? "local_fire_department" : m.badge === "Most Gifted" ? "redeem" : "diamond"} className="text-xs" />
+                          {m.badge}
+                        </span>
                       </div>
                     )}
-                    <img alt={m.title} className="w-full aspect-[0.7] object-cover transition-transform duration-500 group-hover:scale-105" src={m.img} />
+
+                    {/* Wishlist */}
+                    <button className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm hover:bg-white hover:scale-110 transition-all duration-300 border border-white/50" aria-label="Add to wishlist">
+                      <MIcon name="favorite_border" className="text-primary text-base" />
+                    </button>
+
+                    {/* Quick View on hover — desktop only */}
+                    <div className="absolute bottom-4 left-4 right-4 z-10 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-400 hidden md:block">
+                      <button className="w-full bg-white/95 backdrop-blur-md text-primary font-label-caps py-3 rounded-xl hover:bg-white transition-colors shadow-lg border border-white/50">
+                        Quick View
+                      </button>
+                    </div>
                   </div>
-                  <h3 className="font-headline-sm text-[11px] leading-tight md:text-headline-sm text-on-surface mb-1 md:mb-2 line-clamp-2">{m.title}</h3>
-                  <p className="hidden md:block text-on-surface-variant text-sm mb-6 flex-grow">{m.desc}</p>
-                  <div className="flex md:hidden items-center justify-between mt-1 mb-1.5">
-                    <span className="text-primary text-[11px] font-semibold">₹999</span>
+
+                  {/* Content area */}
+                  <div className="p-5 md:p-6 flex flex-col flex-grow">
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, s) => (
+                          <MIcon key={s} name="star" className={`text-xs ${s < Math.floor(m.rating) ? 'text-amber-500' : 'text-outline-variant/40'}`} />
+                        ))}
+                      </div>
+                      <span className="text-[11px] text-on-surface-variant font-medium">{m.rating} ({m.reviews})</span>
+                    </div>
+
+                    <h3 className="font-headline-sm text-[15px] md:text-lg text-on-surface mb-1.5 leading-snug">{m.title}</h3>
+                    <p className="text-on-surface-variant text-[13px] md:text-sm leading-relaxed mb-4 flex-grow line-clamp-2">{m.desc}</p>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-outline-variant/20">
+                      <div>
+                        <span className="text-primary font-semibold text-lg md:text-xl">{m.price}</span>
+                        <span className="text-on-surface-variant text-[11px] block">Starting from</span>
+                      </div>
+                      <button className="bg-primary text-white font-label-caps text-[10px] md:text-[11px] px-5 py-2.5 md:px-6 md:py-3 rounded-full hover:bg-on-primary-fixed-variant active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg">
+                        Add to Cart
+                      </button>
+                    </div>
                   </div>
-                  <button className="w-full border border-primary text-primary font-label-caps text-[10px] py-1.5 md:text-sm md:py-3 hover:bg-primary hover:text-white transition-all">View</button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </section>
 
-        {/* 5. Hamper Carousel */}
-        <section id="hampers" className="py-section-gap pink-gradient-bg overflow-hidden">
-          <div className="max-w-container-max mx-auto px-margin-desktop mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-            <div className="space-y-4">
-              <span className="font-label-caps text-secondary block">The Unboxing Experience</span>
-              <h2 className="font-display-lg text-headline-md italic">Curated Gift Hampers</h2>
-              <p className="text-on-surface-variant max-w-xl">Premium selections designed for discovery and delight.</p>
+          {/* Trust indicators — mobile */}
+          <div className="flex md:hidden items-center justify-center gap-4 pt-2 px-4">
+            <div className="flex items-center gap-1">
+              <MIcon name="verified" className="text-primary text-sm" />
+              <span className="text-[10px] text-on-surface-variant">Premium Print</span>
             </div>
-            <div className="flex gap-4">
-              <button aria-label="Previous" onClick={() => hamperCarousel.scroll(-1)} className="w-12 h-12 rounded-full bg-white/50 backdrop-blur-md border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <MIcon name="arrow_back" />
-              </button>
-              <button aria-label="Next" onClick={() => hamperCarousel.scroll(1)} className="w-12 h-12 rounded-full bg-white/50 backdrop-blur-md border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <MIcon name="arrow_forward" />
-              </button>
+            <div className="flex items-center gap-1">
+              <MIcon name="local_shipping" className="text-primary text-sm" />
+              <span className="text-[10px] text-on-surface-variant">Fast Delivery</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <MIcon name="favorite" className="text-primary text-sm" />
+              <span className="text-[10px] text-on-surface-variant">Handmade</span>
             </div>
           </div>
-          <div ref={hamperCarousel.ref} className="flex gap-3 md:gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-4 md:px-margin-desktop pb-8 md:pb-12">
-            {hampers.map((h) => (
-              <div key={h.title} className="shrink-0 w-[29vw] max-w-[140px] md:w-auto md:max-w-none md:min-w-[420px] snap-start">
-                <div className="bg-white rounded-lg md:rounded-xl overflow-hidden shadow-md md:shadow-lg group hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
-                  <div className="aspect-square overflow-hidden relative">
-                    {h.badge && (
-                      <div className="absolute top-1.5 right-1.5 md:top-4 md:right-4 z-10">
-                        <span className="bg-secondary text-white text-[8px] md:text-[10px] font-label-caps px-2 py-0.5 md:px-4 md:py-1.5 rounded-full">{h.badge}</span>
-                      </div>
-                    )}
-                    <img alt={h.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src={h.img} />
+        </section>
+
+        {/* 5. Gift Hampers — Premium Redesign */}
+        <section id="hampers" className="py-section-gap overflow-hidden">
+          {/* Featured Hamper Hero */}
+          <div className="max-w-container-max mx-auto px-margin-desktop mb-16 md:mb-24">
+            <div className="relative bg-white rounded-[24px] md:rounded-[32px] overflow-hidden shadow-[0_12px_40px_-10px_oklch(0.22_0.04_25/0.12)]">
+              <div className="grid grid-cols-1 lg:grid-cols-2">
+                {/* Featured image */}
+                <div className="relative aspect-square lg:aspect-auto overflow-hidden">
+                  <img
+                    alt={hampers[0].title}
+                    src={hampers[0].img}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-5 left-5 md:top-8 md:left-8 z-10">
+                    <motion.span
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-primary text-[11px] font-semibold tracking-wide px-4 py-2 rounded-full shadow-md border border-white/50"
+                    >
+                      <MIcon name="auto_awesome" className="text-sm text-amber-500" />
+                      Most Loved Gift
+                    </motion.span>
                   </div>
-                  <div className="p-2 md:p-8 space-y-1 md:space-y-4 flex-grow flex flex-col">
-                    <h3 className="font-headline-sm text-[11px] leading-tight md:text-headline-sm text-primary line-clamp-2">{h.title}</h3>
-                    <p className="hidden md:block text-on-surface-variant text-sm">{h.desc}</p>
-                    <div className="pt-1 md:pt-4 mt-auto flex items-center justify-between gap-1">
-                      <span className="font-headline-sm text-primary text-[11px] md:text-xl font-semibold">{h.price}</span>
-                      <button className="bg-primary text-white font-label-caps text-[9px] px-2 py-1 md:text-sm md:px-6 md:py-3 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Add</button>
+                  {/* Thumbnail gallery */}
+                  <div className="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 flex gap-2">
+                    {hampers.slice(0, 3).map((h, i) => (
+                      <div key={i} className={`w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-white shadow-lg' : 'border-white/50'} transition-all hover:border-white hover:scale-105`}>
+                        <img src={h.img} alt={h.title} className="w-full h-full object-cover" loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Featured content */}
+                <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                  <span className="font-label-caps text-secondary mb-3 block">Featured Hamper</span>
+                  <h2 className="font-display-lg text-2xl md:text-3xl lg:text-4xl text-primary leading-tight mb-4">{hampers[0].title}</h2>
+                  <p className="text-on-surface-variant text-body-lg mb-6 leading-relaxed">{hampers[0].desc}</p>
+
+                  {/* Rating */}
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="flex items-center">
+                      {[...Array(5)].map((_, s) => (
+                        <MIcon key={s} name="star" className={`text-sm ${s < Math.floor(hampers[0].rating) ? 'text-amber-500' : 'text-outline-variant/40'}`} />
+                      ))}
+                    </div>
+                    <span className="text-sm text-on-surface-variant font-medium">{hampers[0].rating} · {hampers[0].reviews} reviews</span>
+                  </div>
+
+                  {/* Includes */}
+                  <div className="mb-8">
+                    <span className="text-[11px] font-label-caps text-on-surface-variant mb-3 block">Includes</span>
+                    <div className="flex flex-wrap gap-2">
+                      {hampers[0].includes.map((item) => (
+                        <span key={item} className="inline-flex items-center gap-1 bg-surface-container-low text-on-surface text-xs font-medium px-3 py-1.5 rounded-full">
+                          <MIcon name="check_circle" className="text-primary text-xs" />
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Delivery info */}
+                  <div className="flex items-center gap-4 mb-8 py-4 border-y border-outline-variant/20">
+                    <div className="flex items-center gap-1.5">
+                      <MIcon name="local_shipping" className="text-primary text-base" />
+                      <span className="text-xs text-on-surface-variant">Free delivery in 3-5 days</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <MIcon name="workspace_premium" className="text-primary text-base" />
+                      <span className="text-xs text-on-surface-variant">Premium packaging</span>
+                    </div>
+                  </div>
+
+                  {/* Price + CTAs */}
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <span className="text-primary font-semibold text-2xl md:text-3xl">{hampers[0].price}</span>
+                    <div className="flex gap-3 w-full sm:w-auto">
+                      <button className="flex-1 sm:flex-none bg-primary text-white font-label-caps text-[11px] px-7 py-3.5 rounded-full hover:bg-on-primary-fixed-variant active:scale-95 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Add to Cart
+                      </button>
+                      <button className="flex-1 sm:flex-none border border-primary text-primary font-label-caps text-[11px] px-7 py-3.5 rounded-full hover:bg-primary hover:text-white active:scale-95 transition-all duration-300">
+                        Customize
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+
+          {/* Hamper Carousel */}
+          <div className="pink-gradient-bg py-12 md:py-16">
+            <div className="max-w-container-max mx-auto px-margin-desktop mb-10 md:mb-14">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div className="space-y-3">
+                  <span className="font-label-caps text-secondary block">The Unboxing Experience</span>
+                  <h2 className="font-display-lg text-headline-md italic">Curated Gift Hampers</h2>
+                  <p className="text-on-surface-variant max-w-lg hidden md:block">Premium selections designed for discovery and delight.</p>
+                </div>
+                <div className="flex gap-3">
+                  <button aria-label="Previous" onClick={() => hamperCarousel.scroll(-1)} className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-white/70 backdrop-blur-md border border-white/50 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 active:scale-90 shadow-sm">
+                    <MIcon name="arrow_back" className="text-lg" />
+                  </button>
+                  <button aria-label="Next" onClick={() => hamperCarousel.scroll(1)} className="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-on-primary-fixed-variant transition-all duration-300 active:scale-90 shadow-md">
+                    <MIcon name="arrow_forward" className="text-lg" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div ref={hamperCarousel.ref} className="flex gap-5 md:gap-7 overflow-x-auto hide-scrollbar snap-x-mandatory px-margin-desktop pb-8 md:pb-12 scroll-smooth">
+              {hampers.map((h, i) => (
+                <motion.div
+                  key={h.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  className="shrink-0 w-[78vw] max-w-[340px] md:w-[400px] md:max-w-none lg:w-[420px] snap-start"
+                >
+                  <div className="group relative bg-white rounded-[20px] md:rounded-[24px] overflow-hidden shadow-[0_8px_30px_-8px_oklch(0.22_0.04_25/0.1)] hover:shadow-[0_24px_64px_-12px_oklch(0.22_0.04_25/0.2)] transition-all duration-500 hover:-translate-y-3 h-full flex flex-col">
+                    {/* Image */}
+                    <div className="relative overflow-hidden aspect-square">
+                      <img
+                        alt={h.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
+                        src={h.img}
+                        loading="lazy"
+                      />
+                      {/* Gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                      {/* Badge */}
+                      {h.badge && (
+                        <div className="absolute top-4 left-4 z-10">
+                          <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-md text-secondary text-[10px] md:text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full shadow-sm border border-white/50">
+                            <MIcon name={h.badge === "Limited Edition" ? "diamond" : h.badge === "Most Loved Gift" ? "favorite" : "thumb_up"} className="text-xs" />
+                            {h.badge}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Wishlist */}
+                      <button className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm hover:bg-white hover:scale-110 transition-all duration-300 border border-white/50" aria-label="Add to wishlist">
+                        <MIcon name="favorite_border" className="text-secondary text-base" />
+                      </button>
+
+                      {/* Quick view — desktop hover */}
+                      <div className="absolute bottom-4 left-4 right-4 z-10 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-400 hidden md:block">
+                        <button className="w-full bg-white/95 backdrop-blur-md text-primary font-label-caps py-3 rounded-xl hover:bg-white transition-colors shadow-lg border border-white/50">
+                          Quick View
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-5 md:p-7 flex flex-col flex-grow">
+                      {/* Rating */}
+                      <div className="flex items-center gap-1.5 mb-2">
+                        <div className="flex items-center">
+                          {[...Array(5)].map((_, s) => (
+                            <MIcon key={s} name="star" className={`text-xs ${s < Math.floor(h.rating) ? 'text-amber-500' : 'text-outline-variant/40'}`} />
+                          ))}
+                        </div>
+                        <span className="text-[11px] text-on-surface-variant font-medium">{h.rating} ({h.reviews})</span>
+                      </div>
+
+                      <h3 className="font-headline-sm text-[15px] md:text-lg text-primary mb-1.5 leading-snug">{h.title}</h3>
+                      <p className="text-on-surface-variant text-[13px] md:text-sm leading-relaxed mb-4 flex-grow line-clamp-2">{h.desc}</p>
+
+                      {/* Includes pills */}
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {h.includes.slice(0, 2).map((item) => (
+                          <span key={item} className="text-[10px] bg-surface-container-low text-on-surface-variant px-2 py-1 rounded-full">{item}</span>
+                        ))}
+                        {h.includes.length > 2 && (
+                          <span className="text-[10px] bg-surface-container-low text-on-surface-variant px-2 py-1 rounded-full">+{h.includes.length - 2} more</span>
+                        )}
+                      </div>
+
+                      {/* Price + CTA */}
+                      <div className="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+                        <div>
+                          <span className="text-primary font-semibold text-lg md:text-xl">{h.price}</span>
+                          <span className="text-[10px] text-on-surface-variant block">Free delivery</span>
+                        </div>
+                        <button className="bg-primary text-white font-label-caps text-[10px] md:text-[11px] px-5 py-2.5 md:px-6 md:py-3 rounded-full hover:bg-on-primary-fixed-variant active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg">
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 

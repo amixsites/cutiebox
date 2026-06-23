@@ -217,6 +217,7 @@
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .snap-x-mandatory { scroll-snap-type: x mandatory; }
+  .scroll-smooth { scroll-behavior: smooth; }
 
   .editorial-shadow {
     box-shadow: 0 40px 80px -20px oklch(0.22 0.04 25 / 0.25), 0 20px 30px -15px oklch(0.22 0.04 25 / 0.2);
