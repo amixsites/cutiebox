@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import birthdayVideo from "@/assets/birthday-girl.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,6 +17,43 @@ export const Route = createFileRoute("/")({
 const MIcon = ({ name, className = "" }: { name: string; className?: string }) => (
   <span className={`material-symbols-outlined ${className}`}>{name}</span>
 );
+
+const BirthdayGirlVideo = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <video
+      ref={videoRef}
+      src={birthdayVideo.url}
+      className="w-full aspect-[0.67] object-cover rounded-[20px] block animate-[fade-in_0.6s_ease-out]"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      controls={false}
+      aria-label="Birthday Girl Edition preview"
+    />
+  );
+};
 
 const relationships = [
   { label: "For Her", icon: "woman" },
@@ -160,12 +198,15 @@ function Index() {
                 <img alt="Couple Magazine" className="w-full aspect-[0.67] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfrc1EDj2_hApB-RSAZM49fKs2PvmGMcF9xzvyuBtp7zKpNERfGfEuEJk6QTeN95EkaXZ3pR-ImQePlm1YI_4kVTdWPaN3TQMm0NVLRC0p5x7SyQDPx0JlE8WyMaGSqAcP7fcwKcKtTUxvvE8k7NKxCWwo4fe-mkVGhJTo-P4-AuCQ2Kw8wTwmxXIsB-E856P6oFVboM1LNrTDT8VUblXZ-tTXEq-shmX9hBDeSU6ozzVWsRGYPEAqb-BjP7WFOcJxqn5HfVgg21_KXw" />
               </div>
             </div>
-            <div className="relative shrink-0 w-full md:w-[480px]">
-              <div className="magazine-shadow hover-lift bg-white p-4 rounded-sm border border-outline-variant/20 relative z-10">
-                <div className="absolute top-8 right-8 z-20">
+            <div className="relative shrink-0 w-full md:w-[480px] group">
+              <div className="absolute -inset-4 bg-primary/20 rounded-[28px] blur-2xl opacity-60 group-hover:opacity-80 transition-opacity pointer-events-none" />
+              <div className="magazine-shadow hover-lift bg-white p-3 rounded-[24px] border border-outline-variant/20 relative z-10 overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
+                <div className="absolute top-6 right-6 z-20">
                   <span className="bg-primary text-white font-label-caps py-2 px-4 rounded-full shadow-lg">Featured Edition</span>
                 </div>
-                <img alt="Birthday Girl Edition" className="w-full aspect-[0.67] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyfiY4upT_y9akZY4avK8mq5MttPtm-C869Fkj5VfybNm3yCcB2Dz5HJsL5yzJib9vClTdkIuSgJPJreV63oEHc-syze-cJRi4bDQImhB0z_Ok7jUHrweADenXOmHGQVYZzHYF7wobZJvdaKbeO5ANwbqbC3ML08hqRM3Wms5XoTqRLCYGl1zyIsfmJJE9onlPx9qphn7W6rZBifIOV8XJD1Ytnw_SP0-DZEZE0J4gX45CtiNB8OX23Iz5sRTbjo_vgaR_TdwNT_h-2w" />
+                <div className="rounded-[20px] overflow-hidden">
+                  <BirthdayGirlVideo />
+                </div>
                 <div className="mt-6 text-center">
                   <h3 className="font-headline-sm text-headline-sm text-primary mb-2">Birthday Girl Edition</h3>
                   <p className="font-body-md text-body-md text-on-surface-variant mb-4">High-fashion Vogue-inspired cover with gold serif typography.</p>
