@@ -240,6 +240,9 @@
   .pink-gradient-bg {
     background: linear-gradient(135deg, oklch(0.96 0.03 20) 0%, oklch(0.94 0.05 25) 50%, oklch(0.92 0.04 40) 100%);
   }
+  .category-pink-gradient {
+    background: linear-gradient(160deg, oklch(0.97 0.025 15) 0%, oklch(0.94 0.045 20) 60%, oklch(0.92 0.04 30) 100%);
+  }
   .cta-gradient {
     background: linear-gradient(135deg, oklch(0.28 0.06 25) 0%, oklch(0.38 0.1 30) 60%, oklch(0.55 0.13 35) 100%);
     color: oklch(0.985 0.008 70);
