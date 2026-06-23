@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,6 +72,7 @@ function useCarousel() {
 function Index() {
   const magCarousel = useCarousel();
   const hamperCarousel = useCarousel();
+  const [activeStep, setActiveStep] = useState<number | null>(null);
 
   return (
     <div className="bg-background text-on-background min-h-screen">
@@ -291,11 +292,41 @@ function Index() {
         </section>
 
         {/* 7. How it works */}
-        <section id="process" className="py-section-gap max-w-container-max mx-auto px-margin-desktop">
-          <h2 className="font-display-lg text-headline-md text-center mb-16">Creating Your Legacy</h2>
-          <div className="relative">
-            <div className="hidden lg:block absolute top-6 left-0 w-full h-[1px] bg-outline-variant/40 z-0" />
-            <div className="flex flex-col lg:flex-row justify-between gap-gutter relative z-10">
+        <section id="process" className="py-8 md:py-section-gap max-w-container-max mx-auto px-margin-desktop">
+          <h2 className="font-display-lg text-xl md:text-headline-md text-center mb-6 md:mb-16">Creating Your Legacy</h2>
+
+          {/* Mobile: single-line timeline */}
+          <div className="lg:hidden">
+            <div className="flex justify-between items-start relative">
+              {/* Horizontal connector line */}
+              <div className="absolute top-[7px] left-[10%] right-[10%] h-[1px] bg-primary/25" />
+              {[
+                { label: "Select", desc: "Pick Edition" },
+                { label: "Upload", desc: "Upload Photos" },
+                { label: "Details", desc: "Add Details" },
+                { label: "Approve", desc: "Approve" },
+                { label: "Deliver", desc: "Delivered" },
+              ].map((step, i) => (
+                <div key={step.label} className="flex flex-col items-center relative z-10 w-10">
+                  <button
+                    onClick={() => setActiveStep(activeStep === i ? null : i)}
+                    className={`w-3.5 h-3.5 rounded-full transition-all ${activeStep === i ? 'bg-primary scale-110' : 'bg-primary/30'}`}
+                  />
+                  <span className="text-[10px] font-semibold mt-1.5 text-center leading-tight">{step.label}</span>
+                  {activeStep === i && (
+                    <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded shadow-lg whitespace-nowrap z-20">
+                      {step.desc}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop: keep existing */}
+          <div className="hidden lg:block relative">
+            <div className="absolute top-6 left-0 w-full h-[1px] bg-outline-variant/40 z-0" />
+            <div className="flex justify-between gap-gutter relative z-10">
               {[
                 ["Select Magazine", "Choose from our curated edition templates."],
                 ["Upload Photos", "Share your high-res memories with us."],
