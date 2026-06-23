@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import birthdayVideo from "@/assets/birthday-girl.mp4.asset.json";
+import catBestie from "@/assets/cat-bestie.jpg";
+import catDad from "@/assets/cat-dad.jpg";
+import catMom from "@/assets/cat-mom.jpg";
+import catBoyfriend from "@/assets/cat-boyfriend.jpg";
+import catGirlfriend from "@/assets/cat-girlfriend.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,12 +61,12 @@ const BirthdayGirlVideo = () => {
   );
 };
 
-const relationships = [
-  { label: "For Her", icon: "woman" },
-  { label: "For Bestie", icon: "diversity_3" },
-  { label: "For Mom", icon: "maternity" },
-  { label: "For Dad", icon: "man" },
-  { label: "For Couples", icon: "favorite" },
+const categories = [
+  { label: "Bestie", img: catBestie },
+  { label: "Dad", img: catDad },
+  { label: "Mom", img: catMom },
+  { label: "Boyfriend", img: catBoyfriend },
+  { label: "Girlfriend", img: catGirlfriend },
 ];
 
 const magazines = [
@@ -174,19 +180,30 @@ function Index() {
           </div>
         </section>
 
-        {/* 2. Shop By Relationship */}
-        <section className="py-section-gap px-margin-desktop max-w-container-max mx-auto">
-          <div className="flex flex-wrap justify-center gap-12 md:gap-20">
-            {relationships.map((r) => (
-              <a key={r.label} href="#" className="group text-center space-y-4">
-                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary transition-all p-1">
-                  <div className="w-full h-full rounded-full bg-surface-container-high flex items-center justify-center">
-                    <MIcon name={r.icon} className="text-4xl text-primary/40 group-hover:text-primary transition-colors" />
+        {/* 2. Shop By Category */}
+        <section className="py-4 md:py-8 max-w-container-max mx-auto">
+          <div className="px-4 md:px-margin-desktop overflow-hidden">
+            <div className="flex gap-3 overflow-x-auto hide-scrollbar snap-x-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
+              {categories.map((c, i) => (
+                <motion.a
+                  key={c.label}
+                  href="#"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06, duration: 0.35 }}
+                  whileTap={{ scale: 0.92 }}
+                  className="shrink-0 snap-start group"
+                >
+                  <div className="category-pink-gradient w-[29vw] max-w-[120px] min-w-[90px] h-[110px] md:w-32 md:h-36 rounded-[24px] overflow-hidden shadow-[0_4px_14px_-4px_oklch(0.22_0.04_25/0.12)] group-hover:shadow-[0_8px_24px_-6px_oklch(0.22_0.04_25/0.18)] transition-shadow duration-300 flex flex-col items-center justify-center relative border border-white/40">
+                    <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl overflow-hidden mb-2 shadow-sm">
+                      <img src={c.img} alt={c.label} className="w-full h-full object-cover" loading="lazy" width={80} height={80} />
+                    </div>
+                    <span className="font-label-caps text-[9px] md:text-[10px] text-primary tracking-wider">{c.label}</span>
                   </div>
-                </div>
-                <p className="font-label-caps text-on-surface group-hover:text-primary transition-colors">{r.label}</p>
-              </a>
-            ))}
+                </motion.a>
+              ))}
+            </div>
           </div>
         </section>
 
