@@ -199,21 +199,24 @@ function Index() {
               </button>
             </div>
           </div>
-          <div ref={magCarousel.ref} className="flex gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-margin-desktop pb-12">
+          <div ref={magCarousel.ref} className="flex gap-3 md:gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-4 md:px-margin-desktop pb-8 md:pb-12">
             {magazines.map((m) => (
-              <div key={m.title} className="min-w-[300px] md:min-w-[380px] snap-start">
-                <div className="magazine-shadow hover-lift bg-white p-4 rounded-sm border border-outline-variant/20 group cursor-pointer h-full flex flex-col">
-                  <div className="relative overflow-hidden mb-6">
+              <div key={m.title} className="shrink-0 w-[29vw] max-w-[140px] md:w-auto md:max-w-none md:min-w-[380px] snap-start">
+                <div className="magazine-shadow hover-lift bg-white p-2 md:p-4 rounded-sm border border-outline-variant/20 group cursor-pointer h-full flex flex-col">
+                  <div className="relative overflow-hidden mb-2 md:mb-6">
                     {m.badge && (
-                      <div className="absolute top-4 left-4 z-10">
-                        <span className="bg-primary text-white text-[10px] font-label-caps px-3 py-1 rounded-full">{m.badge}</span>
+                      <div className="absolute top-1.5 left-1.5 md:top-4 md:left-4 z-10">
+                        <span className="bg-primary text-white text-[8px] md:text-[10px] font-label-caps px-2 py-0.5 md:px-3 md:py-1 rounded-full">{m.badge}</span>
                       </div>
                     )}
                     <img alt={m.title} className="w-full aspect-[0.7] object-cover transition-transform duration-500 group-hover:scale-105" src={m.img} />
                   </div>
-                  <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">{m.title}</h3>
-                  <p className="text-on-surface-variant text-sm mb-6 flex-grow">{m.desc}</p>
-                  <button className="w-full border border-primary text-primary font-label-caps py-3 hover:bg-primary hover:text-white transition-all">Personalize Now</button>
+                  <h3 className="font-headline-sm text-[11px] leading-tight md:text-headline-sm text-on-surface mb-1 md:mb-2 line-clamp-2">{m.title}</h3>
+                  <p className="hidden md:block text-on-surface-variant text-sm mb-6 flex-grow">{m.desc}</p>
+                  <div className="flex md:hidden items-center justify-between mt-1 mb-1.5">
+                    <span className="text-primary text-[11px] font-semibold">₹999</span>
+                  </div>
+                  <button className="w-full border border-primary text-primary font-label-caps text-[10px] py-1.5 md:text-sm md:py-3 hover:bg-primary hover:text-white transition-all">View</button>
                 </div>
               </div>
             ))}
@@ -237,24 +240,24 @@ function Index() {
               </button>
             </div>
           </div>
-          <div ref={hamperCarousel.ref} className="flex gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-margin-desktop pb-12">
+          <div ref={hamperCarousel.ref} className="flex gap-3 md:gap-8 overflow-x-auto hide-scrollbar snap-x-mandatory px-4 md:px-margin-desktop pb-8 md:pb-12">
             {hampers.map((h) => (
-              <div key={h.title} className="min-w-[320px] md:min-w-[420px] snap-start">
-                <div className="bg-white rounded-xl overflow-hidden shadow-lg group hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+              <div key={h.title} className="shrink-0 w-[29vw] max-w-[140px] md:w-auto md:max-w-none md:min-w-[420px] snap-start">
+                <div className="bg-white rounded-lg md:rounded-xl overflow-hidden shadow-md md:shadow-lg group hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
                   <div className="aspect-square overflow-hidden relative">
                     {h.badge && (
-                      <div className="absolute top-4 right-4 z-10">
-                        <span className="bg-secondary text-white text-[10px] font-label-caps px-4 py-1.5 rounded-full">{h.badge}</span>
+                      <div className="absolute top-1.5 right-1.5 md:top-4 md:right-4 z-10">
+                        <span className="bg-secondary text-white text-[8px] md:text-[10px] font-label-caps px-2 py-0.5 md:px-4 md:py-1.5 rounded-full">{h.badge}</span>
                       </div>
                     )}
                     <img alt={h.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src={h.img} />
                   </div>
-                  <div className="p-8 space-y-4 flex-grow flex flex-col">
-                    <h3 className="font-headline-sm text-headline-sm text-primary">{h.title}</h3>
-                    <p className="text-on-surface-variant text-sm">{h.desc}</p>
-                    <div className="pt-4 mt-auto flex items-center justify-between">
-                      <span className="font-headline-sm text-primary text-xl">{h.price}</span>
-                      <button className="bg-primary text-white font-label-caps px-6 py-3 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Add To Cart</button>
+                  <div className="p-2 md:p-8 space-y-1 md:space-y-4 flex-grow flex flex-col">
+                    <h3 className="font-headline-sm text-[11px] leading-tight md:text-headline-sm text-primary line-clamp-2">{h.title}</h3>
+                    <p className="hidden md:block text-on-surface-variant text-sm">{h.desc}</p>
+                    <div className="pt-1 md:pt-4 mt-auto flex items-center justify-between gap-1">
+                      <span className="font-headline-sm text-primary text-[11px] md:text-xl font-semibold">{h.price}</span>
+                      <button className="bg-primary text-white font-label-caps text-[9px] px-2 py-1 md:text-sm md:px-6 md:py-3 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Add</button>
                     </div>
                   </div>
                 </div>
